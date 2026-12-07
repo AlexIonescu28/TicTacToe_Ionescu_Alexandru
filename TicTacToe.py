@@ -12,9 +12,32 @@ def checkMove(row,column):
         return False
     return True       
 
-#def checkWin():
-          
+def checkWin(Board):
+ for i in range(3):
+     ok = True
+     for j in range(2):
+       if (Board[i][j] != Board[i][j+1] or Board[i][j] == ' '):
+             ok = False
 
+     if(ok == True):
+         return True
+
+ for j in range(3):
+     ok = True
+     for i in range(2):
+        if (Board[i][j] != Board[i+1][j] or Board[i][j] == ' '):
+            ok = False 
+
+     if(ok == True):
+         return True
+
+ if(Board[0][0] != ' ' and Board[0][0] == Board[1][1] and Board[1][1] == Board[2][2]):
+     return True
+
+ if(Board[0][2] != ' ' and Board[0][2] == Board[1][1] and Board[1][1] == Board[2][0]):
+     return True
+          
+#def checkDraw(Board)
 
 
 
@@ -30,26 +53,35 @@ gameOver = False
 while gameOver == False :
 
      if(playerOneTurn):
-       print("Player 1 turn!")
+       print('Player 1 turn!')
      else:
-         print("Player 2 turn!")
+         print('Player 2 turn!')
 
 
-     print("Enter row:")
+     print('Enter row:')
 
      row = input()
 
-     print("Enter column:")
+     print('Enter column:')
 
      column = input()
 
      if(checkMove(row,column) == True):
-         Board[int(row)][int(column)]='x'
+         if(playerOneTurn == True):
+          Board[int(row)][int(column)]='x'
+         else:
+             Board[int(row)][int(column)]='0' 
+             
          print()
          printBoard(Board)
-         gameOver=True
+         playerOneTurn = not playerOneTurn
      else:
-         print("Invalid move! Pick a raw and a column between 0 and 2!")
+         print('Invalid move! Pick a raw and a column between 0 and 2!')
+
+     if(checkWin(Board) == True):
+         gameOver = True
+
+print('Jocul s-a terminat!')
 
      
      
