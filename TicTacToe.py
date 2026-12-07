@@ -4,12 +4,14 @@ def printBoard(Board):
               print(Board[i][j], end=" ")
           print()  
        
-def checkMove(row,column):
+def checkMove(Board,row,column):
     validInputs=['0','1','2']  
     if(row not in validInputs):
         return False
     if(column not in validInputs):
         return False
+    if(Board[int(row)][int(column)]!=' '):
+            return False
     return True       
 
 def checkWin(Board):
@@ -66,7 +68,7 @@ while gameOver == False :
 
      column = input()
 
-     if(checkMove(row,column) == True):
+     if(checkMove(Board,row,column) == True):
          if(playerOneTurn == True):
           Board[int(row)][int(column)]='x'
          else:
@@ -81,7 +83,10 @@ while gameOver == False :
      if(checkWin(Board) == True):
          gameOver = True
 
-print('Jocul s-a terminat!')
+if(playerOneTurn == False):
+    print('Player 1 wins')
+else:
+    print('Player 2 wins')
 
      
      
