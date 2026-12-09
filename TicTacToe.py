@@ -39,7 +39,9 @@ def checkWin(Board):
  if(Board[0][2] != ' ' and Board[0][2] == Board[1][1] and Board[1][1] == Board[2][0]):
      return True
           
-#def checkDraw(Board)
+ return False
+
+    
 
 
 
@@ -49,6 +51,7 @@ Board1 = [['0','0','0'],['0','0','0'],['0','0','0']]
 
 playerOneTurn = True
 gameOver = False
+numberOfMoves = 0
 
 
 
@@ -77,16 +80,26 @@ while gameOver == False :
          print()
          printBoard(Board)
          playerOneTurn = not playerOneTurn
+         numberOfMoves = numberOfMoves + 1
+         print(checkWin(Board))
+         
      else:
          print('Invalid move! Pick a raw and a column between 0 and 2!')
 
      if(checkWin(Board) == True):
          gameOver = True
+         if(playerOneTurn == False):
+             print('Player 1 wins!')
+         else:
+             print('Player 2 wins!')
+            
 
-if(playerOneTurn == False):
-    print('Player 1 wins')
-else:
-    print('Player 2 wins')
+     if(checkWin(Board) == False and numberOfMoves == 9):
+          gameOver = True
+          print('Draw')
 
-     
+
+
+
+
      
