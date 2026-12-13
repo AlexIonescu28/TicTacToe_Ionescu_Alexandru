@@ -1,9 +1,6 @@
-def printBoard(Board):
-    for i in range(3):
-          for j in range(3):
-              print(Board[i][j], end=" ")
-          print()  
-       
+import tkinter as tk
+from tkinter import messagebox
+
 def checkMove(Board,row,column):
     validInputs=['0','1','2']  
     if(row not in validInputs):
@@ -41,65 +38,71 @@ def checkWin(Board):
           
  return False
 
-    
 
 
 
 Board = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
-
-Board1 = [['0','0','0'],['0','0','0'],['0','0','0']]
-
 playerOneTurn = True
 gameOver = False
 numberOfMoves = 0
 
 
+root = tk.Tk()
 
-while gameOver == False :
+root.geometry('800x500')
 
-     if(playerOneTurn):
-       print('Player 1 turn!')
-     else:
-         print('Player 2 turn!')
+root.title('TicTacToe')
 
+cellSize = 150
 
-     print('Enter row:')
+canvas = tk.Canvas(root, width=cellSize*3, height=cellSize*3, bg='white')
+canvas.pack()
 
-     row = input()
+for i in range(1, 3):
+    canvas.create_line(0, i * cellSize, cellSize * 3, i * cellSize, width=3)
+    canvas.create_line(i * cellSize, 0, i * cellSize, cellSize * 3, width=3)
 
-     print('Enter column:')
+def on_canvas_click(event):
 
-     column = input()
+    global playerOneTurn, numberOfMoves, gameOver
 
-     if(checkMove(Board,row,column) == True):
-         if(playerOneTurn == True):
-          Board[int(row)][int(column)]='x'
-         else:
-             Board[int(row)][int(column)]='0' 
-             
-         print()
-         printBoard(Board)
-         playerOneTurn = not playerOneTurn
-         numberOfMoves = numberOfMoves + 1
-         print(checkWin(Board))
-         
-     else:
-         print('Invalid move! Pick a raw and a column between 0 and 2!')
+    if (gameOver == True):
+        return
 
-     if(checkWin(Board) == True):
-         gameOver = True
-         if(playerOneTurn == False):
-             print('Player 1 wins!')
-         else:
-             print('Player 2 wins!')
+    row = event.y // cellSize
+    col = event.x // cellSize
+    print(checkMove(Board,str(row), str(col)))
+    if(checkMove(Board, str(row), str(col)) == True):
+        center_x = col * cellSize + cellSize // 2
+        center_y = row * cellSize + cellSize // 2
+
+        if(playerOneTurn ==True):
+            Board[row][col] = 'x'
+            canvas.create_text(center_x, center_y, text='X', font=('Arial', 40, 'bold'))
+        else:
+            Board[row][col] = '0'
+            canvas.create_text(center_x, center_y, text='0', font=('Arial', 40, 'bold'))
+
+        numberOfMoves = numberOfMoves + 1
+
+        if(checkWin(Board) == True):
+            gameOver = True
+            if(playerOneTurn == True):
+                winner = 'Player 1'
+            else:
+                winner = 'Player 2'
+            messagebox.showinfo('Final', f'{winner} wins!')
+        else:
+            if(numberOfMoves == 9):
+                gameOver = True
+                messagebox.showinfo('Final', 'Draw!')
+            else:
+                playerOneTurn = not playerOneTurn
             
+        
+   
 
-     if(checkWin(Board) == False and numberOfMoves == 9):
-          gameOver = True
-          print('Draw')
+canvas.bind('<Button-1>', on_canvas_click)
 
+root.mainloop()
 
-
-
-
-     
