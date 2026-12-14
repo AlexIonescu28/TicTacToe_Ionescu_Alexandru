@@ -44,32 +44,19 @@ def turn (playerOneTurn):
     else:
         return 'Player2'
 
-
+def reset_game():
+    global Board, playerOneTurn, gameOver, numberOfMoves
+    Board = [[' ', ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
+    playerOneTurn = True
+    gameOver = False
+    numberOfMoves = 0
+    canvas.delete('piece')  
+    turnLabel.config(text='Player 1 turn!')
 
 Board = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
 playerOneTurn = True
 gameOver = False
 numberOfMoves = 0
-
-
-root = tk.Tk()
-
-root.geometry('800x500')
-
-root.title('TicTacToe')
-
-cellSize = 150
-
-canvas = tk.Canvas(root, width=cellSize*3, height=cellSize*3, bg='white')
-canvas.pack()
-
-textBox =tk.Text(root,width=100,height=100)
-textBox.pack()
-textBox.insert('1.0','Player1 turn')
-
-for i in range(1, 3):
-    canvas.create_line(0, i * cellSize, cellSize * 3, i * cellSize, width=3)
-    canvas.create_line(i * cellSize, 0, i * cellSize, cellSize * 3, width=3)
 
 def on_canvas_click(event):
 
@@ -80,17 +67,17 @@ def on_canvas_click(event):
 
     row = event.y // cellSize
     col = event.x // cellSize
-    print(checkMove(Board,str(row), str(col)))
+    
     if(checkMove(Board, str(row), str(col)) == True):
         center_x = col * cellSize + cellSize // 2
         center_y = row * cellSize + cellSize // 2
 
         if(playerOneTurn ==True):
             Board[row][col] = 'x'
-            canvas.create_text(center_x, center_y, text='X', font=('Arial', 40, 'bold'))
+            canvas.create_text(center_x, center_y, text='X', font=('Arial', 40, 'bold'),tags='piece')
         else:
             Board[row][col] = '0'
-            canvas.create_text(center_x, center_y, text='0', font=('Arial', 40, 'bold'))
+            canvas.create_text(center_x, center_y, text='0', font=('Arial', 40, 'bold'),tags='piece')
 
         numberOfMoves = numberOfMoves + 1
 
@@ -100,19 +87,43 @@ def on_canvas_click(event):
                 winner = 'Player 1'
             else:
                 winner = 'Player 2'
-            messagebox.showinfo('Final', f'{winner} wins!')
+            if messagebox.askyesno('Final', f'{winner} wins!\nPlay again?'):
+               reset_game()
+            else:
+                root.destroy()
         else:
             if(numberOfMoves == 9):
                 gameOver = True
-                messagebox.showinfo('Final', 'Draw!')
+                if messagebox.askyesno('Final', 'Draw!\nPlay again?'):
+                     reset_game()
+                else:
+                    root.destroy()
             else:
                 playerOneTurn = not playerOneTurn
                 player = turn(playerOneTurn)
-                textBox.delete('1.0',tk.END)
-                textBox.insert('1.0',f'{player} turn!')
+                turnLabel.config(text=f'{player} turn!')
             
         
    
+
+root = tk.Tk()
+
+root.geometry('800x550')
+
+root.title('TicTacToe')
+
+cellSize = 150
+
+canvas = tk.Canvas(root, width=cellSize*3, height=cellSize*3, bg='white')
+canvas.pack()
+
+turnLabel =tk.Label(root, text='Player 1 turn!', font=('Arial', 16, 'bold'))
+turnLabel.pack(pady=10)
+
+for i in range(1, 3):
+    canvas.create_line(0, i * cellSize, cellSize * 3, i * cellSize, width=3)
+    canvas.create_line(i * cellSize, 0, i * cellSize, cellSize * 3, width=3)
+
 
 canvas.bind('<Button-1>', on_canvas_click)
 
