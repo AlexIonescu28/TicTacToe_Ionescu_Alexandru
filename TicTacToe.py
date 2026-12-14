@@ -38,6 +38,11 @@ def checkWin(Board):
           
  return False
 
+def turn (playerOneTurn):
+    if(playerOneTurn == True):
+        return 'Player1'
+    else:
+        return 'Player2'
 
 
 
@@ -57,6 +62,10 @@ cellSize = 150
 
 canvas = tk.Canvas(root, width=cellSize*3, height=cellSize*3, bg='white')
 canvas.pack()
+
+textBox =tk.Text(root,width=100,height=100)
+textBox.pack()
+textBox.insert('1.0','Player1 turn')
 
 for i in range(1, 3):
     canvas.create_line(0, i * cellSize, cellSize * 3, i * cellSize, width=3)
@@ -98,6 +107,9 @@ def on_canvas_click(event):
                 messagebox.showinfo('Final', 'Draw!')
             else:
                 playerOneTurn = not playerOneTurn
+                player = turn(playerOneTurn)
+                textBox.delete('1.0',tk.END)
+                textBox.insert('1.0',f'{player} turn!')
             
         
    
