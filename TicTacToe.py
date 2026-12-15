@@ -53,10 +53,13 @@ def reset_game():
     canvas.delete('piece')  
     turnLabel.config(text='Player 1 turn!')
 
-Board = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
-playerOneTurn = True
-gameOver = False
-numberOfMoves = 0
+def start_game(mode):
+    global gameMode
+    gameMode = mode
+    menuFrame.pack_forget()
+    gameFrame.pack()
+    reset_game()
+
 
 def on_canvas_click(event):
 
@@ -104,7 +107,11 @@ def on_canvas_click(event):
                 turnLabel.config(text=f'{player} turn!')
             
         
-   
+Board = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
+playerOneTurn = True
+gameOver = False
+numberOfMoves = 0   
+gameMode = 'PvP'
 
 root = tk.Tk()
 
@@ -112,13 +119,33 @@ root.geometry('800x550')
 
 root.title('TicTacToe')
 
+menuFrame = tk.Frame(root)
+menuFrame.pack(expand=True)
+
+pvpButton = tk.Button(menuFrame, text='PvP', font=('Arial', 14), width=18, command=lambda: start_game('PvP'))
+pvpButton.pack(pady=8)
+
+pveEasyButton = tk.Button(menuFrame, text='PvE (Easy)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Easy'))
+pveEasyButton.pack(pady=8)
+
+pveMediumButton = tk.Button(menuFrame, text='PvE (Medium)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Medium'))
+pveMediumButton.pack(pady=8)
+
+pveHardButton = tk.Button(menuFrame, text='PvE (Hard)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Hard'))
+pveHardButton.pack(pady=8)
+
+gameFrame = tk.Frame(root)
+
 cellSize = 150
 
-canvas = tk.Canvas(root, width=cellSize*3, height=cellSize*3, bg='white')
+canvas = tk.Canvas(gameFrame, width=cellSize*3, height=cellSize*3, bg='white')
 canvas.pack()
 
-turnLabel =tk.Label(root, text='Player 1 turn!', font=('Arial', 16, 'bold'))
+
+turnLabel =tk.Label(gameFrame, text='Player 1 turn!', font=('Arial', 16, 'bold'))
 turnLabel.pack(pady=10)
+
+
 
 for i in range(1, 3):
     canvas.create_line(0, i * cellSize, cellSize * 3, i * cellSize, width=3)
