@@ -44,7 +44,7 @@ def turn (playerOneTurn):
     else:
         return 'Player2'
 
-def reset_game():
+def resetGame():
     global Board, playerOneTurn, gameOver, numberOfMoves, aiMoveCount
     Board = [[' ', ' ', ' '], [' ', ' ', ' '], [' ', ' ', ' ']]
     playerOneTurn = True
@@ -54,12 +54,16 @@ def reset_game():
     canvas.delete('piece')  
     turnLabel.config(text='Player 1 turn!')
 
-def start_game(mode):
+def backToMainMenu():
+    gameFrame.pack_forget()
+    menuFrame.pack(expand=True)
+
+def startGame(mode):
     global gameMode
     gameMode = mode
     menuFrame.pack_forget()
     gameFrame.pack()
-    reset_game()
+    resetGame()
 
 def randomMove(Board):
     empty_cells = []
@@ -149,7 +153,7 @@ def handleAiMove(gameMode,aiMoveCount):
 
     return row,col
 
-def on_canvas_click(event):
+def onCanvasClick(event):
 
     global playerOneTurn, numberOfMoves, gameOver, aiMoveCount
 
@@ -179,16 +183,18 @@ def on_canvas_click(event):
             else:
                 winner = 'Player 2'
             if messagebox.askyesno('Final', f'{winner} wins!\nPlay again?'):
-               reset_game()
+               resetGame()
             else:
-                root.destroy()
+                 resetGame()
+                 backToMainMenu()
         else:
             if(numberOfMoves == 9):
                 gameOver = True
                 if messagebox.askyesno('Final', 'Draw!\nPlay again?'):
-                     reset_game()
+                     resetGame()
                 else:
-                    root.destroy()
+                    resetGame()
+                    backToMainMenu()
             else:
                 if(gameMode == 'PvP'):
                     playerOneTurn = not playerOneTurn
@@ -207,9 +213,10 @@ def on_canvas_click(event):
                         gameOver = True
                         canvas.update()
                         if messagebox.askyesno('Final', 'AI wins!\nPlay again?'):
-                            reset_game()
+                            resetGame()
                         else:
-                            root.destroy()
+                            resetGame()
+                            backToMainMenu()
                     else:
                         turnLabel.config(text='Player 1 turn!')
 
@@ -232,16 +239,16 @@ root.title('TicTacToe')
 menuFrame = tk.Frame(root)
 menuFrame.pack(expand=True)
 
-pvpButton = tk.Button(menuFrame, text='PvP', font=('Arial', 14), width=18, command=lambda: start_game('PvP'))
+pvpButton = tk.Button(menuFrame, text='PvP', font=('Arial', 14), width=18, command=lambda: startGame('PvP'))
 pvpButton.pack(pady=8)
 
-pveEasyButton = tk.Button(menuFrame, text='PvE (Easy)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Easy'))
+pveEasyButton = tk.Button(menuFrame, text='PvE (Easy)', font=('Arial', 14), width=18, command=lambda: startGame('PvE_Easy'))
 pveEasyButton.pack(pady=8)
 
-pveMediumButton = tk.Button(menuFrame, text='PvE (Medium)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Medium'))
+pveMediumButton = tk.Button(menuFrame, text='PvE (Medium)', font=('Arial', 14), width=18, command=lambda: startGame('PvE_Medium'))
 pveMediumButton.pack(pady=8)
 
-pveHardButton = tk.Button(menuFrame, text='PvE (Hard)', font=('Arial', 14), width=18, command=lambda: start_game('PvE_Hard'))
+pveHardButton = tk.Button(menuFrame, text='PvE (Hard)', font=('Arial', 14), width=18, command=lambda: startGame('PvE_Hard'))
 pveHardButton.pack(pady=8)
 
 gameFrame = tk.Frame(root)
@@ -262,7 +269,7 @@ for i in range(1, 3):
     canvas.create_line(i * cellSize, 0, i * cellSize, cellSize * 3, width=3)
 
 
-canvas.bind('<Button-1>', on_canvas_click)
+canvas.bind('<Button-1>', onCanvasClick)
 
 root.mainloop()
 
