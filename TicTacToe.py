@@ -53,8 +53,13 @@ def resetGame():
     aiMoveCount = 0
     canvas.delete('piece')  
     turnLabel.config(text='Player 1 turn!')
-
+   
 def backToMainMenu():
+    global scoreX, scoreO, scoreDraws
+    scoreX = 0
+    scoreO = 0
+    scoreDraws = 0
+    scoreLabel.config(text=f'X: {scoreX}  |  0: {scoreO}  |  Draws: {scoreDraws}')
     gameFrame.pack_forget()
     menuFrame.pack(expand=True)
 
@@ -155,7 +160,7 @@ def handleAiMove(gameMode,aiMoveCount):
 
 def onCanvasClick(event):
 
-    global playerOneTurn, numberOfMoves, gameOver, aiMoveCount
+    global playerOneTurn, numberOfMoves, gameOver, aiMoveCount, scoreX, scoreO, scoreDraws
 
     if (gameOver == True):
         return
@@ -180,8 +185,12 @@ def onCanvasClick(event):
             gameOver = True
             if(checkWin(Board) == 'x'):
                 winner = 'Player 1'
+                scoreX = scoreX + 1
             else:
                 winner = 'Player 2'
+                scoreO = scoreO + 1
+
+            scoreLabel.config(text=f'X: {scoreX}  |  0: {scoreO}  |  Draws: {scoreDraws}')
             if messagebox.askyesno('Final', f'{winner} wins!\nPlay again?'):
                resetGame()
             else:
@@ -190,6 +199,8 @@ def onCanvasClick(event):
         else:
             if(numberOfMoves == 9):
                 gameOver = True
+                scoreDraws = scoreDraws + 1
+                scoreLabel.config(text=f'X: {scoreX}  |  0: {scoreO}  |  Draws: {scoreDraws}')
                 if messagebox.askyesno('Final', 'Draw!\nPlay again?'):
                      resetGame()
                 else:
@@ -211,6 +222,8 @@ def onCanvasClick(event):
                     numberOfMoves = numberOfMoves + 1
                     if(checkWin(Board) != None):
                         gameOver = True
+                        scoreO = scoreO + 1
+                        scoreLabel.config(text=f'X: {scoreX}  |  0: {scoreO}  |  Draws: {scoreDraws}')
                         canvas.update()
                         if messagebox.askyesno('Final', 'AI wins!\nPlay again?'):
                             resetGame()
@@ -227,6 +240,9 @@ Board = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
 playerOneTurn = True
 gameOver = False
 numberOfMoves = 0   
+scoreX = 0
+scoreO = 0
+scoreDraws = 0
 gameMode = 'PvP'
 aiMoveCount = 0
 
@@ -238,6 +254,9 @@ root.title('TicTacToe')
 
 menuFrame = tk.Frame(root)
 menuFrame.pack(expand=True)
+
+titleLabel = tk.Label(menuFrame, text='Tic-Tac-Toe', font=('Arial', 28, 'bold'))
+titleLabel.pack(pady=40)
 
 pvpButton = tk.Button(menuFrame, text='PvP', font=('Arial', 14), width=18, command=lambda: startGame('PvP'))
 pvpButton.pack(pady=8)
@@ -251,6 +270,8 @@ pveMediumButton.pack(pady=8)
 pveHardButton = tk.Button(menuFrame, text='PvE (Hard)', font=('Arial', 14), width=18, command=lambda: startGame('PvE_Hard'))
 pveHardButton.pack(pady=8)
 
+
+
 gameFrame = tk.Frame(root)
 
 cellSize = 150
@@ -259,8 +280,12 @@ canvas = tk.Canvas(gameFrame, width=cellSize*3, height=cellSize*3, bg='white')
 canvas.pack()
 
 
+
 turnLabel =tk.Label(gameFrame, text='Player 1 turn!', font=('Arial', 16, 'bold'))
 turnLabel.pack(pady=10)
+
+scoreLabel = tk.Label(gameFrame, text=f'X: {scoreX}  |  0: {scoreO}  |  Draws: {scoreDraws}', font=('Arial', 14))
+scoreLabel.pack(pady=5)
 
 
 
