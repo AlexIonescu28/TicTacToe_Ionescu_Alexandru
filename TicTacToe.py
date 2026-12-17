@@ -87,10 +87,10 @@ def isBoardFull(minimaxBoard):
 
 def minimaxMove(minimaxBoard, depth, isMaximizing):
     if(checkWin(minimaxBoard) == '0'):
-        return 1000
+        return 1000 - depth
 
     if(checkWin(minimaxBoard) == 'x'):
-        return -1000
+        return -1000 + depth
 
     if(isBoardFull(minimaxBoard)):
         return 0
@@ -152,6 +152,7 @@ def handleAiMove(gameMode,aiMoveCount):
         if(aiMoveCount % 2 == 1):
             
             row, col = optimalMove()
+            
         else:
             row, col = randomMove(Board)
             
